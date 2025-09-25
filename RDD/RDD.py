@@ -36,7 +36,7 @@ class RDD(nn.Module):
     def train(self, mode=True):
         super().train(mode)
         if self.softdetect is None: # prevent reinitialization in hloc
-            self.set_softdetect(top_k=500, scores_th=0.2) 
+            self.set_softdetect(top_k=4096, scores_th=-1) 
         elif self.softdetect.top_k != 500 or self.softdetect.scores_th != 0.2: # reinitialize if parameters changed
             self.set_softdetect(top_k=500, scores_th=0.2)
         
@@ -56,7 +56,7 @@ class RDD(nn.Module):
         return feats, scoremap, matchibility
     
     def set_softdetect(self, top_k=4096, scores_th=0.01):
-        self.softdetect = SoftDetect(radius=2, top_k=top_k, scores_th=scores_th)
+        self.softdetect = SoftDetect(radius=2, top_k=top_k, scores_th=scores_th, n_limit=40000)
     
     @torch.inference_mode()
     def filter(self, matchibility):

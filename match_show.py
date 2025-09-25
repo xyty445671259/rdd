@@ -97,9 +97,11 @@ for i, (img1_name, img2_name) in enumerate(image_pairs):
     
     # 进行特征匹配
     start = time()
-    mkpts_0, mkpts_1, conf = RDD.match_lg(im0, im1, resize=832)
+    mkpts_0, mkpts_1, conf = RDD.match_lg(im0, im1, resize=1024)
     match_time = time() - start
-    
+    mask = conf > 0.1
+    mkpts_0 = mkpts_0[mask]
+    mkpts_1 = mkpts_1[mask]
     print(f"找到 {len(mkpts_0)} 个匹配点，耗时 {match_time:.2f} 秒")
     
     # 绘制匹配结果

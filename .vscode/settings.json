@@ -1,14 +1,6 @@
-// {
-//     // 配置Pylance语言服务器，用于智能提示、代码补全和类型检查
-//     "python.analysis.extraPaths": [
-//         "/home/xuanyu/项目/valis/valis/lib64/python3.10/site-packages"
-//     ],
-//     // 为调试器和自动完成提供额外路径（较新版本的VSCode Python扩展可能已将此功能合并到analysis.extraPaths）
-//     "python.autoComplete.extraPaths": [
-//         "/home/xuanyu/项目/valis/valis/lib64/python3.10/site-packages"
-//     ],
-//     // 为VSCode内部的终端设置PYTHONPATH环境变量（针对Linux系统）
-//     "terminal.integrated.env.linux": {
-//         "PYTHONPATH": "/home/xuanyu/项目/valis/valis/lib64/python3.10/site-packages:${env:PYTHONPATH}"
-//     }
-// }
+{
+    "python.autoComplete.extraPaths": [
+        "/home/xuanyu/palgo/ModelZoo",
+        "/home/xuanyu/palgo/PyOpenSlide"
+    ]
+}

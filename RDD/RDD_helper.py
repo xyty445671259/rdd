@@ -37,7 +37,7 @@ class RDD_helper(nn.Module):
         return mkpts0.cpu().numpy(), mkpts1.cpu().numpy(), conf.cpu().numpy()
     
     @torch.inference_mode()
-    def match_lg(self, img0, img1, thr=0.01, resize=None, top_k=4096):
+    def match_lg(self, img0, img1, thr=-1, resize=None, top_k=4096):
         if self.lg_matcher is None:
             lg_conf = {
                 "name": "lightglue",  # just for interfacing
@@ -48,7 +48,7 @@ class RDD_helper(nn.Module):
                 "num_heads": 4,
                 "flash": True,  # enable FlashAttention if available.
                 "mp": False,  # enable mixed precision
-                "filter_threshold": 0.01,  # match threshold
+                "filter_threshold": -1000,  # match threshold
                 "depth_confidence": -1,  # depth confidence threshold
                 "width_confidence": -1,  # width confidence threshold
                 "weights": './weights/RDD_lg-v2.pth',  # path to the weights

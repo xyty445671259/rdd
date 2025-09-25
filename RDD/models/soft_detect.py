@@ -63,7 +63,7 @@ class InterpolateSparse2d(nn.Module):
         return x.permute(0,2,3,1).squeeze(-2)
 
 class SoftDetect(nn.Module):
-    def __init__(self, radius=2, top_k=0, scores_th=0.2, n_limit=20000):
+    def __init__(self, radius=2, top_k=0, scores_th=0.01, n_limit=20000):
         """
         Args:
             radius: soft detection radius, kernel size is (2 * radius + 1)
