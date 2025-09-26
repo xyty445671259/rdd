@@ -39,7 +39,7 @@ class RDDMatcher:
             mkpts0, mkpts1, conf
         """
         with torch.inference_mode():
-            mkpts0, mkpts1, conf = self.rdd.match_lg(bgr_A, bgr_B, resize=resize)
+            mkpts0, mkpts1, conf = self.rdd.match(bgr_A, bgr_B, resize=resize)
 
             if conf_thresh > 0:
                 mask = conf >= conf_thresh
@@ -320,7 +320,7 @@ if __name__ == '__main__':
         print(img)
 
     tm = Timer()
-    M = CommonMatcher(match_inpsz=1024, match_thresh=0, show=False)
+    M = CommonMatcher(match_inpsz=1024, match_thresh=0, show=True)
     tm.toc('load')
     match_res = M.match_imglist(data_list)
     tm.toc('run')
